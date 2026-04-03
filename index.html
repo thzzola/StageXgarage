@@ -1,0 +1,483 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>StageXGarage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#ffffff",
+                        "tertiary": "#ffbe50",
+                        "error-container": "#9f0519",
+                        "on-tertiary": "#5a3c00",
+                        "surface-tint": "#ff915d",
+                        "on-surface": "#ffffff",
+                        "surface-container": "#19191b",
+                        "tertiary-dim": "#e7a006",
+                        "on-primary-fixed-variant": "#511b00",
+                        "inverse-on-surface": "#555556",
+                        "error": "#ff716c",
+                        "tertiary-container": "#f7ad1e",
+                        "primary-container": "#ff7936",
+                        "secondary-dim": "#ec8230",
+                        "on-primary": "#541d00",
+                        "on-tertiary-fixed-variant": "#5a3b00",
+                        "secondary-fixed": "#ffc6a2",
+                        "background": "#0e0e0f",
+                        "secondary-fixed-dim": "#ffb380",
+                        "primary-fixed-dim": "#f96400",
+                        "secondary": "#fc8f3c",
+                        "on-surface-variant": "#acaaab",
+                        "on-secondary-fixed": "#562700",
+                        "on-error-container": "#ffa8a3",
+                        "surface": "#0e0e0f",
+                        "error-dim": "#d7383b",
+                        "secondary-container": "#964900",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-highest": "#262627",
+                        "surface-dim": "#0e0e0f",
+                        "on-primary-container": "#411400",
+                        "on-secondary-container": "#fff6f2",
+                        "surface-bright": "#2c2c2d",
+                        "outline-variant": "#484849",
+                        "outline": "#767576",
+                        "surface-container-high": "#1f1f21",
+                        "primary-fixed": "#ff7936",
+                        "inverse-surface": "#fcf8f9",
+                        "on-primary-fixed": "#000000",
+                        "surface-container-low": "#131314",
+                        "on-tertiary-container": "#4e3300",
+                        "on-secondary": "#4a2100",
+                        "on-error": "#490006",
+                        "tertiary-fixed": "#f7ad1e",
+                        "primary": "#ff915d",
+                        "inverse-primary": "#a43f00",
+                        "primary-dim": "#ff742d",
+                        "tertiary-fixed-dim": "#e7a006",
+                        "on-secondary-fixed-variant": "#813e00",
+                        "on-tertiary-fixed": "#321f00",
+                        "surface-variant": "#262627"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(25, 25, 27, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ff915d 0%, #ff742d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-black">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-zinc-950/70 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-full">
+<div class="text-2xl font-black italic tracking-tighter text-white font-headline" style="">STAGE<span style="color: rgb(255, 102, 0);" class="">X</span>GARAGE</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-orange-500 border-b-2 border-orange-500 pb-1" href="#" style="">Home</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#servicos" style="">Serviços</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#sobre" style="">Sobre&nbsp;</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#galeria" style="">Galeria</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#processo" style="">Processo</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#depoimentos" style="">Depoimentos</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#planos" style="">Planos</a>
+<a class="font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-zinc-400 hover:text-white transition-colors" href="#contato" style="">Contato</a>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-dim text-black font-bold px-6 py-2 rounded-sm scale-95 active:scale-90 transition-transform font-label text-sm" style="">AGENDAR AGORA</button>
+</div>
+</nav>
+<!-- SideNav (Sticky Floating) -->
+<div class="fixed right-6 bottom-32 flex flex-col items-center z-40 bg-zinc-900/80 backdrop-lg rounded-full w-16 p-2 shadow-[0_0_30px_rgba(255,145,93,0.3)]">
+<a class="bg-zinc-800 text-white rounded-full p-4 mb-4 hover:scale-110 transition-transform flex items-center justify-center" href="#" style="">
+<span class="material-symbols-outlined" data-icon="chat" style="">chat</span>
+</a>
+<a class="bg-gradient-to-br from-orange-400 to-orange-600 text-black rounded-full p-4 hover:scale-110 transition-transform flex items-center justify-center animate-pulse" href="#" style="">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="">calendar_today</span>
+</a>
+</div>
+<main>
+<!-- Section 1: Hero -->
+<section class="relative h-screen w-full flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Hero Luxury Car" class="w-full h-full object-cover brightness-50" data-alt="Close-up of a sleek black Porsche 911 in a professional detailing studio with high-contrast overhead LED lighting and deep reflections" src="https://images.unsplash.com/photo-1521321989933-6eaf18dfc488?q=80&amp;w=1170&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 px-12 max-w-5xl">
+<span class="font-label text-primary tracking-[0.3em] uppercase text-sm mb-4 block" style="">não procuramos perfeição, nós somos.</span>
+<h1 class="font-headline text-7xl md:text-9xl font-black italic tracking-tighter leading-[0.85] mb-8" style="">AGILIDADE E<br><font color="#ff915d">QUALIDADE</font></h1>
+<p class="font-body text-on-surface-variant text-lg max-w-xl mb-10" style="">
+                    Elevamos a estética automotiva ao nível de arte. Tecnologia de ponta e obsessão pelo detalhe para quem não aceita nada menos que o impecável.
+                </p>
+<div class="flex gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-dim text-black font-bold px-10 py-4 rounded-sm hover:shadow-[0_0_20px_rgba(255,145,93,0.4)] transition-all flex items-center gap-2" style="">
+                        AGENDAR AGORA
+                        <span class="material-symbols-outlined" data-icon="arrow_forward" style="">arrow_forward</span>
+</button>
+<button class="border border-outline-variant bg-surface-container-highest/20 backdrop-blur px-10 py-4 rounded-sm font-bold hover:bg-surface-container-highest transition-colors" style="">
+                        CONHECER SERVIÇOS
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section 2: Serviços -->
+<section class="py-24 px-12 bg-surface" id="servicos">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<span class="font-label text-primary tracking-widest text-xs uppercase mb-2 block" style="">disfrute dos melhores</span>
+<h2 class="font-headline text-5xl font-extrabold tracking-tighter italic" style="">SERVIÇOS DE ELITE</h2>
+</div>
+<div class="h-px flex-1 bg-outline-variant/30 hidden md:block mx-12 mb-4"></div>
+<p class="font-body text-on-surface-variant max-w-xs text-sm" style="">Tratamentos especializados que preservam e valorizam seu patrimônio automotivo.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div class="group relative bg-surface-container-low p-8 rounded-sm overflow-hidden transition-all hover:bg-surface-container">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="layers" style="">layers</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 tracking-tight" style="">Vitrificação</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed" style="">Proteção cerâmica de alta dureza contra intempéries, raios UV e contaminantes, com brilho profundo e duradouro.</p>
+<a class="text-primary font-label text-xs tracking-widest uppercase flex items-center gap-2" href="#" style="">Detalhes <span class="material-symbols-outlined text-sm" data-icon="add" style="">add</span></a>
+</div>
+<!-- Service Card 2 -->
+<div class="group relative bg-surface-container-low p-8 rounded-sm overflow-hidden transition-all hover:bg-surface-container">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="settings_suggest" style="">settings_suggest</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 tracking-tight" style="">Detalhamento Interno</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed" style="">Revitalização completa do habitáculo. Limpeza técnica de couro, plásticos e alcântara com acabamento premium.</p>
+<a class="text-primary font-label text-xs tracking-widest uppercase flex items-center gap-2" href="#" style="">Detalhes <span class="material-symbols-outlined text-sm" data-icon="add" style="">add</span></a>
+</div>
+<!-- Service Card 3 -->
+<div class="group relative bg-surface-container-low p-8 rounded-sm overflow-hidden transition-all hover:bg-surface-container">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary" data-icon="waves" style="">waves</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 tracking-tight" style="">Higienização</h3>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed" style="">Eliminação de fungos, ácaros e odores. Tratamento com ozônio e produtos biodegradáveis de alta performance.</p>
+<a class="text-primary font-label text-xs tracking-widest uppercase flex items-center gap-2" href="#" style="">Detalhes <span class="material-symbols-outlined text-sm" data-icon="add" style="">add</span></a>
+</div>
+</div>
+</section>
+<!-- Section 3: Sobre -->
+<section class="relative py-24 px-12 bg-surface-container-lowest" id="sobre">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="aspect-[4/5] bg-zinc-900 rounded-sm overflow-hidden">
+<img alt="About Image" class="w-full h-full object-cover grayscale contrast-125 opacity-70" data-alt="Black and white artistic photograph of a master detailer polishing a chrome car bumper with dramatic highlights and dark shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Zm8xHuRlYwJKpJCh7a1_8rZB12WEhZPkOY4B81uVxPOHTHOVWIvCQaJIlNQCMBJ4fgoetZPelnb6YuQEkvYFb0ZdwtQPgALnRjRG4BDA0xl9Oq-bldTTf-5IwNhHyXhUhRAlXn8y2DYsFVP2luzNAAfOsw12So3sX3ndN4mBwVLnhmQ5J3j6p_VTZ4xWyeG82c_Pm0a1U4Fy7IkWzqAvjOKeD7Kd1-q98r7CT7yYEpzr8shRkdJSw47Vn6s5KuBSwxrgoAZt64E" style="">
+</div>
+<div class="absolute -bottom-8 -right-8 w-64 h-64 border-8 border-primary/20 -z-10"></div>
+</div>
+<div>
+<span class="font-label text-primary tracking-widest text-xs uppercase mb-4 block" style="">studioxgarage</span>
+<h2 class="font-headline text-5xl font-black mb-8 italic tracking-tighter" style="">ALMA MECÂNICA, <br>CUIDADO HUMANO.</h2>
+<div class="space-y-6 font-body text-on-surface-variant leading-relaxed">
+<p class="" style="">Nascemos da paixão visceral por automóveis e da busca incessante pela perfeição. Studio X, não apenas lavamos carros; nós restauramos a intenção original de seus designers.</p>
+<p class="" style="">Cada detalhe, cada vinco e cada centímetro de pintura é tratado com processos científicos e ferramentas de precisão cirúrgica. Nossa trajetória é marcada pela confiança de colecionadores e entusiastas que buscam o melhor do detailing mundial.</p>
+</div>
+<div class="mt-10 grid grid-cols-2 gap-8 border-t border-outline-variant/30 pt-10">
+<div>
+<span class="block font-headline text-4xl font-bold text-white" style="">12k+</span>
+<span class="font-label text-xs text-primary uppercase" style="">Carros Entregues</span>
+</div>
+<div>
+<span class="block font-headline text-4xl font-bold text-white" style="">15</span>
+<span class="font-label text-xs text-primary uppercase" style="">Anos de Experiência</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Galeria -->
+<section class="py-24 px-12 bg-surface" id="galeria">
+<div class="text-center mb-16">
+<h2 class="font-headline text-5xl font-black italic mb-4 tracking-tighter uppercase" style="">PORTFÓLIO DE BRILHO</h2>
+<p class="font-body text-on-surface-variant" style="">Resultados que falam mais que palavras.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="md:col-span-2 md:row-span-2 relative group overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Extreme close-up of water beading on a freshly ceramic coated dark car hood under cool studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2oLCynHZ8cj3yIV7ZSIB7l3xqff9ETH9p5UwSy3NbRDbGaI2_0MKKga5bkzprUrdU1v4eMXO-HMFYkXCWyARoZm4w3gIPgZ1VFjnuPYc66IuFXrIe2p9LMdxMWu6-lB6BHobmdu7OnVqaAikKyyy1zZzMPqTgRnGMropI63manFJdpxsdwYSKnRrnYSaQP0eiVXNFKo8Qex4SqX4EHFbxpbu80p4gR8Noly6gR0do0W9vZvj4BXmtJ1DcPT5hqiOkTGz3t6Vx3yk" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="font-label text-white uppercase text-sm tracking-widest" style="">Proteção Cerâmica</span>
+</div>
+</div>
+<div class="relative group overflow-hidden h-64 md:h-auto">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Luxury car headlights and grille detail reflecting the bright studio lights with sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPG3hiO6X7rUbWPrHbciUQYgPlULX5jjBGhhyyNTcnSI-wwzDXg8JrLGEozc5mZgkSt_tInD9z60pTc70-PYuv_32TL_i7c-iy46GvDlTQxI6dcokPJFFe2SG9_y8pgbNw6WUunrJiIsbpcUPCOu3LPCNgF_GVsKhy63qnMTWSgUZAg9FahUmmmzGPzEJZg2HNraLWuJgnkjQ8J0i3VPP7DFnH2ff-HbJ-s3_fHUxkt9hQTip-RRVjn9Msy5D7Hb8N6mH_TsZiqig" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="font-label text-white uppercase text-sm tracking-widest" style="">Correção de Pintura</span>
+</div>
+</div>
+<div class="relative group overflow-hidden h-64 md:h-auto">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Side profile of a red high-performance sports car with deep glass-like shine in a dark garage environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCynhXSCo_muluCnkUv7fG72a3ljue67HdGfv7p1yjSLoxPodWGLPgE4mN7ZApTKo3Zb6xKBtRKTrYRHShKasjp30LpuVJFOWupCh7VuGoeDXIF5T9-omkahzaCC5mWjqHxAHHSyROp9k4aG-RQbiCfJ_Fx13TJUKuffLKx0dLn_-5Nlm2UFGQfXIi7l4t1ohJcW92QYl-gcVkQJQPGy6wFZo15mOXAe8hTcPA5ZIUXNNZ-_rGdgf9V2y6rfoFlnsLCD5rDfwNFl4E" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="font-label text-white uppercase text-sm tracking-widest" style="">Exotic Detailing</span>
+</div>
+</div>
+<div class="md:col-span-2 relative group overflow-hidden h-80">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Internal view of a luxury car with pristine tan leather seats and perfectly cleaned steering wheel and dashboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-CvGVhiBMhlMlj72ff8IIs2OlGpNXX9BAQJbbPyEWUt9Km8DVqGZGhAGILhmAS9iuTumbZls1ob8WMV9hhZl_jY_oLW_ueCwnZP_ioHgM-7ybTUP1epCu1zAp8HxazR9R1pABwhyBZWZ8bxVLPg8AMtAF6sSWS88QWgoPGOaQNkDQfoiBmwn9MUXDBmm5SntN_piQgPlhkYEaiT1ezp4qJEozb4jPmyg805xHR_bOaGo0pSJztZFirY5CXe-RuN2oOXtUj3xkWp0" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="font-label text-white uppercase text-sm tracking-widest" style="">Habitáculo Premium</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Processo -->
+<section class="py-24 px-12 bg-surface-container-low border-y border-outline-variant/10" id="processo">
+<div class="max-w-6xl mx-auto">
+<div class="mb-16">
+<h2 class="font-headline text-5xl font-black italic tracking-tighter" style="">O PROTOCOLO X</h2>
+<p class="font-body text-on-surface-variant mt-4" style="">Sequência técnica rigorosa para garantir a longevidade do resultado.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-0 border border-outline-variant/20">
+<div class="p-8 border-r border-b md:border-b-0 border-outline-variant/20 hover:bg-surface-container-highest transition-colors">
+<span class="block font-headline text-6xl font-bold text-zinc-800 mb-6" style="">01</span>
+<h4 class="font-label text-primary font-bold mb-4 tracking-widest uppercase" style="">Washing</h4>
+<p class="text-on-surface-variant text-sm" style="">Lavagem técnica detalhada com Snow Foam e descontaminação ferrosa.</p>
+</div>
+<div class="p-8 border-r border-b md:border-b-0 border-outline-variant/20 hover:bg-surface-container-highest transition-colors">
+<span class="block font-headline text-6xl font-bold text-zinc-800 mb-6" style="">02</span>
+<h4 class="font-label text-primary font-bold mb-4 tracking-widest uppercase" style="">Decontaminate</h4>
+<p class="text-on-surface-variant text-sm" style="">Uso de Clay Bar para remover impurezas incrustadas na camada de verniz.</p>
+</div>
+<div class="p-8 border-r border-b md:border-b-0 border-outline-variant/20 hover:bg-surface-container-highest transition-colors">
+<span class="block font-headline text-6xl font-bold text-tertiary mb-6" style="">03</span>
+<h4 class="font-label text-tertiary font-bold mb-4 tracking-widest uppercase" style="">Polishing</h4>
+<p class="text-on-surface-variant text-sm" style="">Correção de pintura em 3 etapas para eliminar riscos e hologramas.</p>
+</div>
+<div class="p-8 hover:bg-surface-container-highest transition-colors">
+<span class="block font-headline text-6xl font-bold text-zinc-800 mb-6" style="">04</span>
+<h4 class="font-label text-primary font-bold mb-4 tracking-widest uppercase" style="">Protection</h4>
+<p class="text-on-surface-variant text-sm" style="">Aplicação de ceras nobres ou vitrificadores de alta performance.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Depoimentos -->
+<section class="py-24 px-12 bg-surface" id="depoimentos">
+<div class="flex flex-col md:flex-row gap-12 items-start">
+<div class="md:w-1/3">
+<h2 class="font-headline text-5xl font-black italic tracking-tighter leading-tight" style="">QUEM CONFIA NO MÉTODO</h2>
+<div class="mt-8 flex gap-2">
+<button class="w-12 h-12 flex items-center justify-center border border-outline-variant rounded-full hover:bg-primary hover:text-black transition-all" style="">
+<span class="material-symbols-outlined" data-icon="chevron_left" style="">chevron_left</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center border border-outline-variant rounded-full hover:bg-primary hover:text-black transition-all" style="">
+<span class="material-symbols-outlined" data-icon="chevron_right" style="">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface-container p-10 rounded-sm">
+<div class="flex text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+</div>
+<p class="font-body text-white text-lg italic mb-8" style="">"O resultado da vitrificação na minha Ferrari foi surreal. A profundidade da cor mudou completamente. Profissionais de outro planeta."</p>
+<div>
+<span class="block font-headline font-bold text-white uppercase tracking-wider" style="">Ricardo Almeida</span>
+<span class="text-on-surface-variant text-xs uppercase font-label tracking-widest" style="">Collector &amp; Enthusiast</span>
+</div>
+</div>
+<div class="bg-surface-container p-10 rounded-sm">
+<div class="flex text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="">star</span>
+</div>
+<p class="font-body text-white text-lg italic mb-8" style="">"Melhor serviço de detailing de São Paulo. A atenção aos mínimos detalhes, como as frestas das rodas e bocal de abastecimento, impressiona."</p>
+<div>
+<span class="block font-headline font-bold text-white uppercase tracking-wider" style="">Mariana Vasconcelos</span>
+<span class="text-on-surface-variant text-xs uppercase font-label tracking-widest" style="">Porsche Club Member</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 7: Planos -->
+<section class="py-24 px-12 bg-surface-container-lowest" id="planos">
+<div class="text-center mb-20">
+<h2 class="font-headline text-5xl font-black italic tracking-tighter uppercase mb-4" style="">ESCOLHA SEU NÍVEL</h2>
+<p class="font-body text-on-surface-variant" style="">Pacotes dimensionados para diferentes necessidades de cuidado.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+<!-- Plan Standard -->
+<div class="bg-surface-container-low border border-outline-variant/10 p-10 rounded-sm flex flex-col hover:border-primary/30 transition-all">
+<span class="font-label text-zinc-500 uppercase text-xs mb-4" style=""><br></span>
+<h3 class="font-headline text-3xl font-black italic mb-2 uppercase" style="">Standard</h3>
+<div class="text-4xl font-headline font-black mb-8" style="">R$ 450<span class="text-sm font-normal text-zinc-500" style=""> /sessão</span></div>
+<ul class="space-y-4 mb-12 flex-1">
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Lavagem Técnica Externa</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Limpeza de Rodas e Caixas</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Aspiração Detalhada</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Aplicação de Cera Selante</li>
+</ul>
+<button class="w-full border border-outline-variant py-4 font-bold hover:bg-white hover:text-black transition-all" style="">SELECIONAR</button>
+</div>
+<!-- Plan Premium -->
+<div class="relative bg-surface-container-highest border border-primary/50 p-10 rounded-sm flex flex-col scale-105 shadow-2xl">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-black font-label font-bold px-4 py-1 text-xs rounded-full" style="">MOST WANTED</div>
+<span class="font-label text-primary uppercase text-xs mb-4" style=""><br></span>
+<h3 class="font-headline text-3xl font-black italic mb-2 uppercase" style="">Premium</h3>
+<div class="text-4xl font-headline font-black mb-8" style="">R$ 1.200<span class="text-sm font-normal text-zinc-500" style=""> /sessão</span></div>
+<ul class="space-y-4 mb-12 flex-1">
+<li class="flex items-center gap-3 text-white text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Tudo do plano Standard</li>
+<li class="flex items-center gap-3 text-white text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Polimento em 1 Estágio</li>
+<li class="flex items-center gap-3 text-white text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Detalhamento do Motor</li>
+<li class="flex items-center gap-3 text-white text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Hidratação de Couros/Plásticos</li>
+<li class="flex items-center gap-3 text-white text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Oxi-sanitização (Ozônio)</li>
+</ul>
+<button class="w-full bg-primary text-black py-4 font-bold hover:shadow-[0_0_20px_rgba(255,145,93,0.5)] transition-all" style="">SELECIONAR</button>
+</div>
+<!-- Plan Excellence -->
+<div class="bg-surface-container-low border border-outline-variant/10 p-10 rounded-sm flex flex-col hover:border-primary/30 transition-all">
+<span class="font-label text-zinc-500 uppercase text-xs mb-4" style=""><br></span>
+<h3 class="font-headline text-3xl font-black italic mb-2 uppercase" style="">Excellence</h3>
+<div class="text-4xl font-headline font-black mb-8" style="">R$ 3.500<span class="text-sm font-normal text-zinc-500" style=""> /sessão</span></div>
+<ul class="space-y-4 mb-12 flex-1">
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Tudo do plano Premium</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Vitrificação 9H (Pintura e Vidros)</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Correção Completa (Full Detail)</li>
+<li class="flex items-center gap-3 text-on-surface-variant text-sm" style=""><span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" style="">check_circle</span> Remoção de Rodas para Limpeza</li>
+</ul>
+<button class="w-full border border-outline-variant py-4 font-bold hover:bg-white hover:text-black transition-all" style="">SELECIONAR</button>
+</div>
+</div>
+</section>
+<!-- Section 8: Contato -->
+<section class="py-24 px-12 bg-surface" id="contato">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+<div>
+<h2 class="font-headline text-6xl font-black italic tracking-tighter uppercase mb-12" style="">AGENDE SUA <br><span class="text-primary" style="">EXPERIÊNCIA</span></h2>
+<div class="space-y-10">
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="location_on" style="">location_on</span>
+<div>
+<h4 class="font-headline font-bold text-xl uppercase mb-2" style="">Localização</h4>
+<p class="text-on-surface-variant" style="">Av. Jacu Pêssego, 2026<br>Vila Carmosina, São Paulo - SP</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="schedule" style="">schedule</span>
+<div>
+<h4 class="font-headline font-bold text-xl uppercase mb-2" style="">Horários</h4>
+<p class="text-on-surface-variant" style="">Segunda a Sexta: 08:00 - 19:00<br>Sábado: 08:00 - 15:00</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="phone_iphone" style="">phone_iphone</span>
+<div>
+<h4 class="font-headline font-bold text-xl uppercase mb-2" style="">contatos</h4>
+<p class="text-on-surface-variant" style="">+55 (11) 96874-1176<br>contato@kineticstudio.com</p>
+</div>
+</div>
+</div>
+<div class="mt-12 h-64 rounded-sm overflow-hidden border border-outline-variant/30 grayscale hover:grayscale-0 transition-all duration-700">
+<img class="w-full h-full object-cover" data-alt="Modern dark-themed map view of a city area with orange highlights on major streets" data-location="São Paulo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJGYOuQJZaXXYiXBlijkzEmQSeu-EqkoMRaN3Qg7b3pJPR34zuv7kngNJozEJrGRi30PkRAPFW4LEH3zsgyLcn8fKBsfO9kSfaUryEoTWFnSHiD7Mvmnwk1hSVyT06CYCKGe6CzBGxiwB27FTpWREApwMyF8ZJK5k_1oZ9_9cyDja3x-r0Giw8bEbJUpm-PZl822fRAZfnQHRW5O4wt_9oIfB4D4agNZnZKo8dGr8sHOKBSdk_YfpwYLmbUq5HbPqS_X2IPWEYezI" style="">
+</div>
+</div>
+<div class="bg-surface-container-low p-10 rounded-sm">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-zinc-500" style="">Nome Completo</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-white placeholder:text-zinc-700 transition-colors" placeholder="Ex: Ayrton Senna" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-zinc-500" style="">E-mail</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-white placeholder:text-zinc-700 transition-colors" placeholder="ayrton@fast.com" type="email">
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-zinc-500" style="">Modelo do Veículo</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-white placeholder:text-zinc-700 transition-colors" placeholder="Ex: Porsche 911" type="text">
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-zinc-500" style="">Serviço Desejado</label>
+<select class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-white transition-colors">
+<option>Vitrificação</option>
+<option>Internal Detail</option>
+<option>Full Correction</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-xs uppercase tracking-widest text-zinc-500" style="">Mensagem</label>
+<textarea class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-white placeholder:text-zinc-700 transition-colors" placeholder="Conte-nos sobre seu carro..." rows="4"></textarea>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-dim text-black font-bold py-5 rounded-sm hover:scale-[1.02] active:scale-[0.98] transition-all uppercase tracking-[0.2em]" style="" type="submit">ENVIAR SOLICITAÇÃO</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-zinc-800/50 bg-zinc-950">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-20 w-full">
+<div>
+<div class="text-orange-500 font-bold tracking-widest text-xl mb-6 font-headline" style="">STUDIOXGARAGE</div>
+<p class="font-['Manrope'] text-sm text-zinc-500 max-w-xs leading-relaxed" style="">Referência em estética automotiva de luxo. Unimos tecnologia e obsessão pelo detalhe para entregar resultados extraordinários.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<h5 class="text-white font-bold mb-6 text-sm uppercase tracking-widest" style="">Navegação</h5>
+<ul class="space-y-4">
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#" style="">Home</a></li>
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#servicos" style="">Serviços</a></li>
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#galeria" style="">Galeria</a></li>
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#planos" style="">Planos</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6 text-sm uppercase tracking-widest" style="">Social</h5>
+<ul class="space-y-4">
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#" style="">Instagram</a></li>
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#" style="">Facebook</a></li>
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#" style="">Youtube</a></li>
+<li class="" style=""><a class="font-['Manrope'] text-sm text-zinc-500 hover:text-white transition-colors" href="#" style="">Termos</a></li>
+</ul>
+</div>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6 text-sm uppercase tracking-widest" style="">Newsletter</h5>
+<p class="font-['Manrope'] text-sm text-zinc-500 mb-6" style="">Receba conteúdos exclusivos sobre cuidado automotivo.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-zinc-900 border-zinc-800 text-white rounded-sm text-sm focus:ring-primary focus:border-primary" placeholder="Seu e-mail" type="email">
+<button class="bg-primary text-black px-4 rounded-sm" style=""><span class="material-symbols-outlined" data-icon="send" style="">send</span></button>
+</div>
+</div>
+</div>
+<div class="px-12 py-8 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-['Manrope'] text-sm text-zinc-500 uppercase tracking-widest" style="">© 2026 STUDIOXGARAGE. PRECISION &amp; VELOCITY.</span>
+<div class="flex gap-8">
+<span class="font-['Manrope'] text-sm text-zinc-500" style="">Privacy Policy</span>
+<span class="font-['Manrope'] text-sm text-zinc-500" style="">Cookie Settings</span>
+</div>
+</div>
+</footer>
+</body>
+</html>
